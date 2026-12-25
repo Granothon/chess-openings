@@ -1,0 +1,5 @@
+# Full games with the names of the opponents: kept on this computer only
+my-games/
+# Settings of the local preview
+.claude/
+__pycache__/
