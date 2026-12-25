@@ -351,7 +351,7 @@ h2, h3, p, ul { margin: 0; }
   .coach-title { font-size: 16px; }
   .drill-head { display: none; }      /* the bar above the board says the same */
   /* What went wrong comes first, so that it is seen without scrolling. */
-  .coach > .coach-box.wrong { order: -1; }
+  .coach > .coach-box.wrong, .coach > .coach-box.review { order: -1; }
   .coach-actions .btn { min-height: 44px; flex: 1 1 auto; padding: 8px 10px; }
   .coach .coach-actions {
     position: sticky; bottom: var(--tabbar); margin-top: 6px; padding: 6px 0 4px;

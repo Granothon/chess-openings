@@ -54,8 +54,12 @@ asked, but without a cost, even if the move was in fact sound.
 - **Learn** mode shows the next move with an arrow and explains it before you play it.
 - **Practice** mode hides the answer: you play from memory, wrong moves are taken back and
   the Hint button helps when you are stuck.
-- Playing a move that belongs to another variation of the same opening simply switches to
-  that variation. Different move orders that reach the same position are recognised too.
+- In Learn mode, playing a move that belongs to another variation of the same opening simply
+  switches to that variation. In Practice mode you stay in the variation you chose: the move is
+  taken back without counting as a mistake.
+- Different move orders that reach the same position are recognised.
+- **Next variation** follows the order of the list. A variation you have not played before
+  starts in Learn mode, and the text tells where it differs from the previous one.
 - "Surprise me" lets the book choose the variation at random.
 - Drag pieces or click them; right-drag draws arrows, right-click marks a square.
 - Left/right arrow keys step back and forth through the moves played.

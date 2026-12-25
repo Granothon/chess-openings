@@ -54,6 +54,7 @@
     done: false,
     feedback: null,       // { label, text } after a wrong move
     notice: null,
+    intro: null,          // what is new in this variation, shown until the user's first move
     flipped: false,
     timer: null,
     drill: null           // the "My mistakes" round in progress, see startDrill()
@@ -146,7 +147,7 @@
     S.history = [{ pos: S.node.pos, node: S.node }];
     S.view = 0;
     S.mistakes = 0; S.hints = 0; S.wrongHere = 0; S.hintLevel = 0;
-    S.assisted = false; S.done = false; S.feedback = null; S.notice = null;
+    S.assisted = false; S.done = false; S.feedback = null; S.notice = null; S.intro = null;
     board.setOrientation(S.flipped ? (S.side === 'w' ? 'b' : 'w') : S.side);
     board.setPosition(S.node.pos.board, false);
     proceed();
@@ -175,6 +176,7 @@
     S.node = node;
     S.view = S.history.length - 1;
     S.wrongHere = 0; S.hintLevel = 0; S.feedback = null; S.notice = null;
+    if (info.byUser) S.intro = null;
 
     // The move may belong to a different variation than the one being followed.
     if (!S.target || node.lines.indexOf(S.target) < 0) {
@@ -207,11 +209,16 @@
     if (S.mode === 'learn' || S.hintLevel >= 2) S.assisted = true;
 
     for (i = 0; i < S.node.children.length; i++) {
-      if (S.node.children[i].san === san) { advance(S.node.children[i], { byUser: true }); return; }
+      if (S.node.children[i].san === san) {
+        if (leavesPractisedLine(S.node.children[i], san)) return;
+        advance(S.node.children[i], { byUser: true });
+        return;
+      }
     }
     // Not a listed move - but maybe it reaches a book position by another move order.
     var trans = S.opening.byKey[pos.play(move).key()];
     if (trans && trans.ply === S.node.ply + 1) {
+      if (leavesPractisedLine(trans, san)) return;
       advance(trans, { byUser: true, transposed: true, san: san, from: from, to: to, capture: !!move.captured });
       return;
     }
@@ -230,6 +237,20 @@
     sound('wrong');
     render();
     board.flash(to, 'wrong');
+  }
+
+  /**
+   * Practising one chosen variation from memory: a book move of another variation is taken back.
+   * Switching silently would lead the user back to the variation they have just finished.
+   */
+  function leavesPractisedLine(node, san) {
+    if (S.mode !== 'practice' || S.lineId === 'random' || node.lines.indexOf(S.target) >= 0) return false;
+    S.feedback = {
+      label: Book.moveLabel(S.node.ply + 1, san) + ' belongs to another variation', soft: true,
+      text: 'It is a book move in ' + lineNames(node) + '. Now you are practising ' + S.target.name + ' - find its move.'
+    };
+    render();
+    return true;
   }
 
   function finish() {
@@ -393,10 +414,34 @@
     restart();
   }
 
+  /** Variations in the order they are listed: common club replies first, most often met on top. */
+  function listedLines(o) {
+    var club = o.lines.filter(function (l) { return l.group === 'club'; })
+      .map(function (l, i) { return { l: l, i: i }; })
+      .sort(function (a, b) { return (b.l.seen || 0) - (a.l.seen || 0) || a.i - b.i; })
+      .map(function (x) { return x.l; });
+    return club.concat(o.lines.filter(function (l) { return l.group !== 'club'; }));
+  }
+
   function nextLine() {
-    var lines = S.opening.lines, i = lines.indexOf(S.target);
-    if (S.lineId === 'random') restart();
-    else selectLine(lines[(i + 1) % lines.length].id);
+    if (S.lineId === 'random') {
+      restart();
+      S.intro = 'A new surprise variation - it may begin with the same moves as the last one.';
+      render();
+      return;
+    }
+    var lines = listedLines(S.opening), prev = S.target, next = lines[(lines.indexOf(prev) + 1) % lines.length];
+    // Nobody can play a variation from memory before seeing it: a new one always starts in Learn mode.
+    var isNew = !progressOf(S.opening, next, S.side).learn, i = 0;
+    if (isNew) { S.mode = 'learn'; store.mode = 'learn'; }
+    selectLine(next.id);
+    while (prev.nodes[i] && prev.nodes[i] === next.nodes[i]) i++;
+    var fork = next.nodes[i];
+    S.intro = 'Next variation: ' + next.name + '.' +
+      (i && fork ? ' It begins like ' + prev.name + ' and goes its own way ' +
+        (S.mode === 'learn' ? 'with ' + Book.moveLabel(fork.ply, fork.san) : 'on move ' + Math.ceil(fork.ply / 2)) + '.' : '') +
+      (isNew ? ' It is new to you, so the moves are shown first.' : '');
+    render();
   }
 
   function setView(i) {
@@ -532,11 +577,9 @@
 
   function renderLines() {
     var o = S.opening;
-    var main = o.lines.filter(function (l) { return l.group !== 'club'; });
-    var club = o.lines.filter(function (l) { return l.group === 'club'; })
-      .map(function (l, i) { return { l: l, i: i }; })
-      .sort(function (a, b) { return (b.l.seen || 0) - (a.l.seen || 0) || a.i - b.i; })
-      .map(function (x) { return x.l; });
+    var all = listedLines(o);
+    var main = all.filter(function (l) { return l.group !== 'club'; });
+    var club = all.filter(function (l) { return l.group === 'club'; });
     var html = '<button type="button" class="line' + (S.lineId === 'random' && !S.drill ? ' active' : '') + '" data-line="random">' +
       '<span class="badge dice">?</span>' +
       '<span class="line-body"><span class="line-name">Surprise me</span>' +
@@ -676,13 +719,16 @@
                     : '<button type="button" class="btn primary" data-act="next-line">Next variation</button>') +
         '<button type="button" class="btn" data-act="restart">Repeat this line</button></div>');
     } else {
+      if (S.intro) html += '<div class="coach-notice">' + esc(S.intro) + '</div>';
       if (S.notice) html += '<div class="coach-notice">' + esc(S.notice) + '</div>';
       if (myTurn()) {
         var exp = expected();
         if (S.history.length > 1) {
           html += '<div class="coach-last"><b>' + opp + ' played ' + esc(label(last)) + '.</b> ' + esc(commentOf(last)) + '</div>';
         }
-        if (S.feedback) {
+        if (S.feedback && S.feedback.soft) {
+          html += coachBox('review', esc(S.feedback.label), esc(S.feedback.text));
+        } else if (S.feedback) {
           var tip = S.feedback.text ||
             (S.mode === 'learn' ? 'Follow the arrow and play the book move.' : 'That move is not part of this opening. Try again.');
           html += coachBox('wrong', esc(S.feedback.label) + ' is not the book move', esc(tip));
@@ -694,7 +740,9 @@
           if (S.hintLevel >= 2) hint = 'The book move is ' + Book.moveLabel(exp.ply, exp.san) + '.';
           else if (S.hintLevel === 1) hint = 'Hint: the piece on ' + Chess.sqName(exp.from) + ' is the one to move.';
           html += coachBox('prompt', 'Your move - what does the book play?',
-            esc(hint || (S.history.length === 1 ? 'Play the first move of the ' + S.opening.name + '.' : 'Find the right move for ' + colorName(S.side) + '.')));
+            esc(hint || (S.lineId !== 'random' && S.node.children.length > 1
+              ? 'The book has several moves here. Find the one that leads to ' + S.target.name + '.'
+              : S.history.length === 1 ? 'Play the first move of the ' + S.opening.name + '.' : 'Find the right move for ' + colorName(S.side) + '.')));
         }
       } else if (S.history.length === 1) {
         html += coachBox('wait', opp + ' (the opening book) moves first', 'You are playing ' + colorName(S.side) + ' in the ' + esc(S.opening.name) + '.');
