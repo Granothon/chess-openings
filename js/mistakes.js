@@ -13,8 +13,9 @@
 
   var FINE = 40;        // costs less than this: a sound alternative, not a mistake
   var SERIOUS = 65;     // costs at least this: a mistake rather than an inaccuracy
+  var EQUAL = 20;       // costs less than this: as good as the book move, not worth mentioning
   var UNKNOWN = 60;     // assumed cost of a move that has not been evaluated (for sorting only)
-  var cache = null, costs = null;
+  var cache = null, costs = null, latestCache = null;
 
   function score(games) {
     var s = 0;
@@ -40,7 +41,7 @@
   function analyse() {
     if (cache) return cache;
     var data = global.MY_GAMES, byKey = {};
-    cache = { items: [], fine: 0, games: 0, info: data || null };
+    cache = { items: [], fine: 0, games: 0, info: data || null, changes: [] };
     if (!data || !data.games || !data.games.length) return cache;
     cache.games = data.games.length;
 
@@ -64,10 +65,12 @@
           });
           var withMoves = nodes.filter(function (n) { return n.children.length; });
           if (i >= 2 && pos.turn === game.s && withMoves.length) {
-            var item = byKey[key] = byKey[key] || { key: key, nodes: withMoves, met: 0, right: 0, played: {} };
+            var item = byKey[key] = byKey[key] || { key: key, nodes: withMoves, met: 0, right: 0, played: {}, before: { right: 0, away: 0 }, now: { right: 0, away: 0 } };
             var nextKey = next.key();
             item.met++;
-            if (openings.some(function (o) { return o.byKey[nextKey]; })) item.right++;
+            var inBook = openings.some(function (o) { return o.byKey[nextKey]; });
+            (game['new'] ? item.now : item.before)[inBook ? 'right' : 'away']++;
+            if (inBook) item.right++;
             else (item.played[san] = item.played[san] || []).push(game);
           }
         }
@@ -88,6 +91,7 @@
         if (loss !== null && loss < FINE) { cache.fine++; return; }
         item.costly.push({ san: san, games: games, count: games.length, score: score(games), loss: loss });
       });
+      noteChange(item);
       item.costly.sort(function (a, b) { return b.count - a.count || (b.loss || 0) - (a.loss || 0); });
       item.misses = item.costly.reduce(function (n, m) { return n + m.count; }, 0);
       item.cost = item.costly.reduce(function (n, m) { return n + m.count * (m.loss === null ? UNKNOWN : m.loss); }, 0);
@@ -108,8 +112,66 @@
     return cache;
   }
 
+  /**
+   * Did the latest games go better than the older ones in this position?
+   *   fixed: a costly habit before, the book move now
+   *   again: away from the book before and now
+   *   new:   a costly move in a position that caused no trouble before
+   */
+  function noteChange(item) {
+    var isNew = function (g) { return g['new']; }, isOld = function (g) { return !g['new']; };
+    var costlyBefore = item.costly.some(function (m) { return m.games.some(isOld); });
+    var costlyNow = item.costly.some(function (m) { return m.games.some(isNew); });
+    var kind = null;
+    if (item.now.right && !item.now.away && costlyBefore && item.before.right < item.before.away) kind = 'fixed';
+    else if (item.now.away && item.before.away) kind = 'again';
+    else if (costlyNow) kind = 'new';
+    var played = Object.keys(item.played).filter(function (san) {
+      var loss = lossOf(item.key, san);
+      return item.played[san].some(isNew) && (loss === null || loss >= EQUAL);
+    });
+    if (!kind || (kind !== 'fixed' && !played.length)) return;
+    cache.changes.push({ kind: kind, item: item, played: played, sound: !costlyNow });
+  }
+
+  /** Positions from the latest games, picked and explained in js/data/latest-games.js. */
+  function latest() {
+    if (latestCache) return latestCache;
+    var data = global.MY_LATEST, all = (global.MY_GAMES && global.MY_GAMES.games) || [];
+    latestCache = { items: [], tip: (data && data.tip) || '', games: all.filter(function (g) { return g['new']; }), changes: analyse().changes };
+    if (!data) return latestCache;
+
+    function child(parent, san, comment) {
+      var move = parent.pos.moveFromSan(san);
+      if (!move) throw new Error('illegal move ' + san + ' at ply ' + (parent.ply + 1));
+      return {
+        san: parent.pos.san(move), from: move.from, to: move.to, capture: !!move.captured, comment: comment || '', alt: null,
+        ply: parent.ply + 1, parent: parent, children: [], lines: [], pos: parent.pos.play(move)
+      };
+    }
+    data.positions.forEach(function (p) {
+      var game = all.filter(function (g) { return g.u.slice(-p.game.length) === p.game; })[0];
+      if (!game) return;      // the game is no longer among the saved ones
+      try {
+        var node = { san: null, ply: 0, parent: null, children: [], lines: [], pos: new global.Chess.Position(), comment: '', alt: null };
+        p.moves.split(' ').forEach(function (san) { node = child(node, san); });
+        var best = child(node, p.best, p.why);
+        var others = (p.also || []).map(function (san) {
+          return child(node, san, 'That works too. The move to remember is ' + global.Book.moveLabel(best.ply, best.san) + ': ' + p.why);
+        });
+        latestCache.items.push({
+          kind: 'game', key: 'game/' + p.game + '/' + node.ply, node: node, side: game.s, game: game, opponent: p.opponent, title: p.title,
+          book: [best].concat(others), bad: p.bad, met: 1, misses: 1, right: 0,
+          costly: [{ san: child(node, p.played).san, games: [game], count: 1, score: score([game]), loss: p.cost }]
+        });
+      } catch (e) { global.Book.errors.push('latest games / ' + p.game + ': ' + e.message); }
+    });
+    return latestCache;
+  }
+
   global.Mistakes = {
     analyse: analyse,
+    latest: latest,
     lossOf: lossOf,
     isFine: function (loss) { return loss !== null && loss < FINE; },
     grade: function (loss) { return loss === null ? '' : loss >= SERIOUS ? 'mistake' : 'inaccuracy'; }

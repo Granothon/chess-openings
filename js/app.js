@@ -271,24 +271,26 @@
   /* ---------- "My mistakes" drill ---------- */
 
   function streakOf(item) { return store.drill[item.key] || 0; }
-  function openDrillItems() {
-    return Mistakes.analyse().items.filter(function (it) { return streakOf(it) < MASTERED; });
+  /** There are two sets of positions: 'book' (opening habits) and 'latest' (mistakes of the latest games). */
+  function drillItems(set) { return (set === 'latest' ? Mistakes.latest() : Mistakes.analyse()).items; }
+  function openDrillItems(set) {
+    return drillItems(set).filter(function (it) { return streakOf(it) < MASTERED; });
   }
 
   /** Start a round. With `item` only that position is asked. */
-  function startDrill(item) {
+  function startDrill(item, set) {
     var queue;
-    if (item) queue = [item];
+    if (item) { queue = [item]; set = item.kind === 'game' ? 'latest' : 'book'; }
     else {
-      queue = openDrillItems();
-      if (!queue.length) queue = Mistakes.analyse().items.slice();
+      queue = openDrillItems(set);
+      if (!queue.length) queue = drillItems(set).slice();
       // Least practised first; analyse() has already put the most expensive habits first.
       queue = queue.map(function (it, i) { return { it: it, i: i }; }).sort(function (a, b) {
         return streakOf(a.it) - streakOf(b.it) || a.i - b.i;
       }).map(function (x) { return x.it; }).slice(0, ROUND_SIZE);
     }
     if (!queue.length) return;
-    S.drill = { queue: queue, total: queue.length, firstTry: 0, again: {}, item: null, phase: 'ask', missed: false };
+    S.drill = { set: set || 'book', title: set === 'latest' ? 'My latest games' : 'My mistakes', queue: queue, total: queue.length, firstTry: 0, again: {}, item: null, phase: 'ask', missed: false };
     nextDrillPosition();
     window.scrollTo(0, 0);
   }
@@ -307,7 +309,7 @@
     clearTimeout(S.timer);
     while (n) { chain.unshift(n); n = n.parent; }
     Book.openings.forEach(function (o) { if (o.root === chain[0]) S.opening = o; });
-    S.side = S.opening.side;
+    S.side = d.item.side || S.opening.side;
     S.lineId = store.lines[S.opening.id] || S.opening.lines[0].id;
     S.node = node;
     S.target = node.lines[0];
@@ -330,7 +332,7 @@
     var d = S.drill, item = d.item, right = null, i;
     var nextKey = S.node.pos.play(move).key();
     for (i = 0; i < item.book.length; i++) if (item.book[i].san === san) right = item.book[i];
-    if (!right) Book.openings.forEach(function (o) {
+    if (!right && item.kind !== 'game') Book.openings.forEach(function (o) {
       if (o.side === S.side && o.byKey[nextKey]) right = right || o.byKey[nextKey];
     });
 
@@ -344,7 +346,7 @@
       d.scored = true;
       S.history.push({ pos: right.pos, node: right, san: san, from: move.from, to: move.to, byUser: true, transposed: right.san !== san });
       S.node = right;
-      S.opening = openingOf(right);
+      S.opening = openingOf(right) || S.opening;
       S.view = S.history.length - 1;
       S.feedback = null;
       d.phase = 'right';
@@ -361,7 +363,11 @@
     }
     item.book.forEach(function (c) { if (c.alt && c.alt[key]) why = c.alt[key]; });
     item.costly.forEach(function (m) { if (m.san === san) mine = m; });
-    S.feedback = {
+    if (item.kind === 'game') S.feedback = {
+      label: name + (mine ? ' is what you played in the game' : ' is not the best move'),
+      text: mine ? item.bad : 'There is something better. Look at checks, captures and threats first - yours and the opponent\'s.'
+    };
+    else S.feedback = {
       label: name + ' is not the book move',
       text: (mine ? 'This is your habit: you have played it ' + timesPlayed(mine) + ' in your games. ' : '') +
         (why || 'Look for a move that develops or fights for the centre, and try again.')
@@ -452,7 +458,8 @@
   function act(name) {
     switch (name) {
       case 'restart': if (S.drill) { if (S.drill.phase !== 'end') showDrillPosition(); } else restart(); break;
-      case 'drill': startDrill(); break;
+      case 'drill': startDrill(null, 'book'); break;
+      case 'drill-latest': startDrill(null, 'latest'); break;
       case 'drill-next': nextDrillPosition(); break;
       case 'drill-stop': stopDrill(); break;
       case 'drill-line':
@@ -603,31 +610,75 @@
     return null;
   }
 
+  function drillItemHtml(it, ref, name, seen) {
+    return '<button type="button" class="drill-item' + (S.drill && S.drill.item === it && S.drill.phase !== 'end' ? ' active' : '') + '" data-drill="' + ref + '">' +
+      '<span class="line-body"><span class="line-name">' + esc(name) + '</span><span class="line-seen">' + esc(seen) + '</span></span>' + pips(streakOf(it)) + '</button>';
+  }
+
+  /** "Italian Game, 1... d5: 2. exd5 (before 1 of 19 games, now 1 of 1)" */
+  function changeHtml(c) {
+    var it = c.item, book = it.book[0], total = function (x) { return x.right + x.away; };
+    var where = '<b>' + esc(openingOf(it.node).name) + ', ' + esc(Book.moveLabel(it.node.ply, it.node.san)) + ':</b> ';
+    var move = esc(Book.moveLabel(book.ply, book.san)), mine = esc(c.played.map(function (san) { return Book.moveLabel(book.ply, san); }).join(', '));
+    if (c.kind === 'fixed') return where + 'you now play ' + move + ' (before: ' + it.before.right + ' of ' + total(it.before) + ' games, now: ' + it.now.right + ' of ' + total(it.now) + ')';
+    return where + 'you played ' + mine + (c.sound ? ' - playable, but ' : ', but ') + move + ' is stronger';
+  }
+
+  function renderLatestCard() {
+    var data = Mistakes.latest(), el = $('latestCard'), wasOpen = el.querySelector('details[open]');
+    el.hidden = !data.items.length;
+    if (el.hidden) return;
+    var count = function (r) { return data.games.filter(function (g) { return g.r === r; }).length; };
+    var onTime = data.games.filter(function (g) { return g.time; }).length;
+    var mastered = data.items.length - openDrillItems('latest').length;
+    var groups = [['fixed', 'Fixed since last time'], ['new', 'New in the opening'], ['again', 'Still the old way']].map(function (g) {
+      var list = data.changes.filter(function (c) { return c.kind === g[0]; });
+      return list.length ? '<div class="coach-sub">' + g[1] + '</div><ul class="plans change-' + g[0] + '">' +
+        list.map(function (c) { return '<li>' + changeHtml(c) + '</li>'; }).join('') + '</ul>' : '';
+    }).join('');
+    el.innerHTML = '<h2 class="card-title">My latest games</h2>' +
+      '<p class="drill-intro">' + (data.games.length ? 'Your ' + data.games.length + ' newest games: ' + count('win') + ' won, ' + count('draw') + ' drawn, ' +
+        count('loss') + ' lost' + (onTime ? ' - ' + onTime + ' of them on time' : '') + '. ' : '') +
+      'Here are ' + data.items.length + ' positions where one move changed the game: find the better one. ' + mastered + ' mastered.</p>' +
+      (data.tip ? '<p class="drill-tip">' + esc(data.tip) + '</p>' : '') +
+      '<div class="coach-actions">' + (S.drill && S.drill.set === 'latest'
+        ? '<button type="button" class="btn" data-act="drill-stop">Stop the drill</button>'
+        : '<button type="button" class="btn primary" data-act="drill-latest">Practise my latest games</button>') + '</div>' +
+      '<details class="drill-details"' + (wasOpen ? ' open' : '') + '><summary>Show all positions</summary><div class="line-list">' +
+      data.items.map(function (it, i) {
+        return drillItemHtml(it, 'latest:' + i, it.title, 'Move ' + Math.ceil(it.book[0].ply / 2) + ' as ' + colorName(it.side) + ', ' + it.game.d);
+      }).join('') + '</div></details>' + groups;
+  }
+
   function renderDrillCard() {
     var data = Mistakes.analyse(), el = $('drillCard'), wasOpen = el.querySelector('details[open]');
     el.hidden = !data.items.length;
     if (el.hidden) return;
-    var mastered = data.items.length - openDrillItems().length;
+    var mastered = data.items.length - openDrillItems('book').length;
     var list = data.items.map(function (it, i) {
-      return '<button type="button" class="drill-item' + (S.drill && S.drill.item === it && S.drill.phase !== 'end' ? ' active' : '') + '" data-drill="' + i + '">' +
-        '<span class="line-body"><span class="line-name">' + esc(openingOf(it.node).name) + ': after ' + esc(Book.moveLabel(it.node.ply, it.node.san)) + '</span>' +
-        '<span class="line-seen">Left the book in ' + it.misses + ' of ' + it.met + (it.met === 1 ? ' game' : ' games') + '</span></span>' + pips(streakOf(it)) + '</button>';
+      return drillItemHtml(it, 'book:' + i, openingOf(it.node).name + ': after ' + Book.moveLabel(it.node.ply, it.node.san),
+        'Left the book in ' + it.misses + ' of ' + it.met + (it.met === 1 ? ' game' : ' games'));
     }).join('');
     el.innerHTML = '<h2 class="card-title">My mistakes</h2>' +
       '<p class="drill-intro">' + data.items.length + ' positions from your ' + data.games + ' games against ' + data.info.min + '-' + data.info.max +
       ' rated players where your move was weaker than the book move. ' + mastered + ' mastered.</p>' +
-      '<div class="coach-actions">' + (S.drill
+      '<div class="coach-actions">' + (S.drill && S.drill.set === 'book'
         ? '<button type="button" class="btn" data-act="drill-stop">Stop the drill</button>'
         : '<button type="button" class="btn primary" data-act="drill">Practise my mistakes</button>') + '</div>' +
       '<details class="drill-details"' + (wasOpen ? ' open' : '') + '><summary>Show all positions</summary><div class="line-list">' + list + '</div></details>';
   }
 
+  /** The item being asked when it comes from one of the user's games, otherwise null. */
+  function drillGame() {
+    return S.drill && S.drill.phase !== 'end' && S.drill.item.kind === 'game' ? S.drill.item : null;
+  }
+
   function barHtml(color, isUser) {
-    var line = shownLine();
-    var right = isUser ? '' :
+    var line = shownLine(), game = drillGame();
+    var right = isUser ? '' : game ? '<span class="bar-line">Your game of ' + esc(game.game.d) + '</span>' :
       '<span class="bar-line">' + esc(S.opening.name) + (line ? ' &middot; ' + esc(line.name) : '') + '</span>';
     return '<span class="avatar pc-' + color + 'K"></span>' +
-      '<span class="bar-name">' + (isUser ? 'You' : 'Opening book') + '</span>' +
+      '<span class="bar-name">' + (isUser ? 'You' : game ? 'Opponent (' + game.opponent + ')' : 'Opening book') + '</span>' +
       '<span class="bar-color">' + colorName(color) + '</span>' + right;
   }
 
@@ -638,7 +689,7 @@
     var line = shownLine();
     $('phoneBar').innerHTML = '<span class="avatar pc-' + S.side + 'K"></span><span>You play <b>' + colorName(S.side) + '</b></span>' +
       '<span class="bar-line">' + (S.drill && S.drill.phase !== 'end'
-        ? 'My mistakes &middot; ' + (S.drill.queue.length ? S.drill.queue.length + ' more' : 'last one')
+        ? S.drill.title + ' &middot; ' + (S.drill.queue.length ? S.drill.queue.length + ' more' : 'last one')
         : esc(line ? line.name : S.opening.name)) + '</span>';
   }
 
@@ -656,6 +707,12 @@
   }
 
   function drillStats(item) {
+    if (item.kind === 'game') {
+      var miss = item.costly[0], game = item.game;
+      return '<div class="coach-sub">In the game</div><ul class="plans"><li><b>You played ' + esc(Book.moveLabel(item.node.ply + 1, miss.san)) + '</b>' +
+        (miss.loss >= 1000 ? ' - it turned the whole game around' : ' - it cost about ' + (miss.loss / 100).toFixed(1) + ' pawns') + '. ' + esc(item.bad) +
+        ' <a href="' + esc(game.u) + '" target="_blank" rel="noopener">Open the game</a></li></ul>';
+    }
     return '<div class="coach-sub">In your games</div><ul class="plans">' + item.costly.map(function (m) {
       var game = m.games[m.games.length - 1], grade = Mistakes.grade(m.loss);
       return '<li><b>' + esc(Book.moveLabel(item.node.ply + 1, m.san)) + '</b> played ' + timesPlayed(m) + ', you scored ' + m.score + '%' +
@@ -667,28 +724,29 @@
   function drillHtml() {
     var d = S.drill, item = d.item, last = S.history[S.history.length - 1], opp = colorName(S.side === 'w' ? 'b' : 'w');
     if (d.phase === 'end') {
-      var left = openDrillItems().length;
+      var left = openDrillItems(d.set).length;
       return coachBox('done', 'Round complete', d.firstTry + ' of ' + d.total + ' right on the first try. ' +
         (left ? left + (left === 1 ? ' position' : ' positions') + ' still to master: each one needs ' + MASTERED + ' rounds without a mistake.' : 'You have mastered every position!'),
-        '<div class="coach-actions"><button type="button" class="btn primary" data-act="drill">Another round</button>' +
+        '<div class="coach-actions"><button type="button" class="btn primary" data-act="' + (d.set === 'latest' ? 'drill-latest' : 'drill') + '">Another round</button>' +
         '<button type="button" class="btn" data-act="drill-stop">Back to the openings</button></div>');
     }
     var remaining = d.queue.length;
-    var head = '<div class="coach-notice drill-head">My mistakes &middot; ' + esc(S.opening.name) + ' &middot; ' +
+    var head = '<div class="coach-notice drill-head">' + d.title + ' &middot; ' + (item.kind === 'game' ? '' : esc(S.opening.name) + ' &middot; ') +
       (remaining ? remaining + ' more after this' : 'last one') + '</div>';
     if (d.phase === 'right') {
       return head + coachBox('good', '&#10003; ' + esc(label(last)), esc(commentOf(last)),
         drillStats(item) + '<div class="coach-actions"><button type="button" class="btn primary" data-act="drill-next">' +
         (remaining ? 'Next position' : 'Finish the round') + '</button>' +
-        '<button type="button" class="btn" data-act="drill-line">Learn this variation</button></div>');
+        (item.kind === 'game' ? '' : '<button type="button" class="btn" data-act="drill-line">Learn this variation</button>') + '</div>');
     }
     var exp = expected(), text = 'You have had this position in ' + item.met + (item.met === 1 ? ' game' : ' games') +
       ' and played a weaker move in ' + item.misses + '.';
-    if (S.hintLevel >= 2) text = 'The book move is ' + Book.moveLabel(exp.ply, exp.san) + '.';
+    if (item.kind === 'game') text = 'This is a position from your own game. The move you played there was a mistake.';
+    if (S.hintLevel >= 2) text = (item.kind === 'game' ? 'The best move is ' : 'The book move is ') + Book.moveLabel(exp.ply, exp.san) + '.';
     else if (S.hintLevel === 1) text = 'Hint: the piece on ' + Chess.sqName(exp.from) + ' is the one to move.';
     return head + '<div class="coach-last"><b>' + opp + ' played ' + esc(label(last)) + '.</b> ' + esc(commentOf(last)) + '</div>' +
       (S.feedback ? coachBox(S.feedback.soft ? 'review' : 'wrong', esc(S.feedback.label), esc(S.feedback.text)) : '') +
-      coachBox('prompt', 'Your move - what does the book play?', esc(text));
+      coachBox('prompt', item.kind === 'game' ? 'Your move - what is best here?' : 'Your move - what does the book play?', esc(text));
   }
 
   function renderCoach() {
@@ -777,8 +835,11 @@
   }
 
   function renderAbout() {
-    var o = S.opening, line = shownLine(), html;
-    if (line) {
+    var o = S.opening, line = shownLine(), game = drillGame(), html;
+    if (game) {
+      html = '<h2 class="card-title">About this game</h2><p>You were ' + colorName(game.side) + ' against a ' + game.opponent + ' rated opponent on ' +
+        esc(game.game.d) + ' and ' + { win: 'won', draw: 'drew', loss: 'lost' }[game.game.r] + '.</p>';
+    } else if (line) {
       html = '<h2 class="card-title">About this variation</h2>' +
         '<h3 class="about-name">' + esc(line.name) + ' <span class="eco">' + esc(line.eco) + '</span></h3>' +
         '<p>' + esc(line.summary) + '</p>' +
@@ -805,6 +866,7 @@
 
   function render(animate) {
     syncBoard(animate !== false);
+    renderLatestCard();
     renderDrillCard();
     renderOpenings();
     renderOptions();
@@ -829,7 +891,11 @@
       if (PHONE.matches) $('linesCard').scrollIntoView();   // next step: choose a variation
     } else if (t.hasAttribute('data-line')) { selectLine(t.getAttribute('data-line')); showTab('play'); }
     else if (t.hasAttribute('data-view')) { setView(+t.getAttribute('data-view')); showTab('play'); }
-    else if (t.hasAttribute('data-drill')) { startDrill(Mistakes.analyse().items[+t.getAttribute('data-drill')]); showTab('play'); }
+    else if (t.hasAttribute('data-drill')) {
+      var ref = t.getAttribute('data-drill').split(':');
+      startDrill(drillItems(ref[0])[+ref[1]]);
+      showTab('play');
+    }
     else if (t.hasAttribute('data-side')) {
       S.side = t.getAttribute('data-side');
       S.flipped = false;
@@ -859,6 +925,7 @@
 
   /* ---------- start ---------- */
 
+  Mistakes.latest();
   if (Book.errors.length) {
     $('errorBar').hidden = false;
     $('errorBar').textContent = 'Opening data problem: ' + Book.errors.join(' | ');

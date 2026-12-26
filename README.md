@@ -49,6 +49,20 @@ The arguments are the chess.com user name and the lowest and highest opponent ra
 does not evaluate moves. New mistakes that are missing from `js/data/my-evals.js` are still
 asked, but without a cost, even if the move was in fact sound.
 
+## My latest games
+
+The **My latest games** card looks only at the newest batch of games:
+
+- the results, and how many games were lost on time
+- openings that are **fixed** since the older games, **new** mistakes, and habits that are **still
+  the old way**. This part is worked out in the browser every time the page opens.
+- a drill of turning points from the whole game, not only the opening: you get the position before
+  your mistake and look for the better move. The dots and rounds work as in My mistakes.
+
+`tools/update_games.py` marks the games it had not seen before as the new batch. The turning points
+do not update by themselves: they are picked with a chess engine and written by hand in
+`js/data/latest-games.js`, where the comment at the top describes the format.
+
 ## How it works
 
 - **Learn** mode shows the next move with an arrow and explains it before you play it.
@@ -78,7 +92,8 @@ push the folder to a repository and choose *Settings > Pages > Deploy from a bra
 Progress is stored separately on each device.
 
 `js/data/my-games.js` is part of the site: anyone who opens it can see the chess.com user name,
-and the opening moves, results and links of the games. The full PGN in `my-games/` is not
+and the opening moves, results and links of the games. `js/data/latest-games.js` shows some games
+further, up to the position that is asked, and the ratings of the opponents. The full PGN in `my-games/` is not
 published (see `.gitignore`).
 
 ## Adding or editing openings
@@ -117,5 +132,6 @@ red bar at the top of the page.
 - `js/app.js` - trainer logic and user interface
 - `js/data/club-replies.js` - the "What club players play" variations
 - `js/data/my-games.js` - your games, written by `tools/update_games.py`
+- `js/data/latest-games.js` - turning points of your latest games, for the My latest games card
 - `js/data/my-evals.js` - what your non-book moves cost (Lichess cloud evaluations and chessdb.cn)
 - `my-games/` - the full games as a PGN file for other chess programs (only on your computer)

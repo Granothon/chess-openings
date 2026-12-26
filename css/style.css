@@ -278,6 +278,7 @@ h2, h3, p, ul { margin: 0; }
 /* ---------- my mistakes ---------- */
 
 .drill-intro { font-size: 14px; }
+.drill-tip { font-size: 14px; border-left: 3px solid var(--accent); padding-left: 10px; }
 .drill-details { margin-top: 12px; }
 .drill-details summary { cursor: pointer; font-size: 13px; color: var(--muted); }
 @media (hover: hover) { .drill-details summary:hover { color: var(--text); } }
@@ -293,6 +294,8 @@ h2, h3, p, ul { margin: 0; }
 .pip { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--muted); }
 .pip.on { background: var(--gold); border-color: var(--gold); }
 .plans a { color: var(--blue); }
+.change-fixed li::marker { content: '\2713\00a0'; color: var(--accent); }
+.change-new li::marker { content: '!\00a0\00a0'; color: var(--red); }
 
 .footer { text-align: center; color: #7d7972; font-size: 12px; padding: 0 12px 18px; }
 

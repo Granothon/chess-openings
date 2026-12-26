@@ -211,7 +211,8 @@
       ],
       moves: petrov.concat([
         ['Nxe4', "Copying is a mistake here. Black had to play 3...d6 first."],
-        ['Qe2', "Attacks the knight - and the king behind it on the e-file."],
+        ['Qe2', "Attacks the knight - and the king behind it on the e-file.", { alt: {
+          'Nc3': "A normal developing move, but Black just exchanges knights with 4...Nxc3 and is level. 4.Qe2! wins at least a pawn." } }],
         ['Nf6', "The natural retreat, and a blunder. (4...Qe7 loses only a pawn.)"],
         ['Nc6+', "Discovered check from the queen, and the knight attacks the queen on d8."],
         ['Be7', "Whatever Black does, the queen is lost."],
