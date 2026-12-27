@@ -2,7 +2,8 @@
 
     python tools/update_games.py [username] [min_rating] [max_rating]
 
-Keeps standard games against opponents rated min..max (default: kultainen 500 700) and writes
+Keeps standard games against opponents rated min..max (default: kultainen 500 700). Games that
+ended after ALL_FROM are kept whatever the rating: they show the player's present level. Writes
   js/data/my-games.js        opening moves only, read by the "My mistakes" drill
   my-games/<user>-vs-<min>-<max>.pgn   the full games
 Games that were not in my-games.js before get "new":1: they are the latest batch, which the app
@@ -19,6 +20,7 @@ from pathlib import Path
 USER = (sys.argv[1] if len(sys.argv) > 1 else "kultainen").lower()
 LO = int(sys.argv[2]) if len(sys.argv) > 2 else 500
 HI = int(sys.argv[3]) if len(sys.argv) > 3 else 700
+ALL_FROM = 1798293600  # 26 December 2026, 14:00 UTC: from here on every opponent counts
 PLIES = 24  # half-moves kept per game; the opening book is never deeper than this
 ROOT = Path(__file__).resolve().parent.parent
 DRAWS = {"agreed", "repetition", "stalemate", "insufficient", "50move", "timevsinsufficient"}
@@ -67,7 +69,7 @@ def main():
                 continue
             white = g["white"]["username"].lower() == USER
             me, opp = (g["white"], g["black"]) if white else (g["black"], g["white"])
-            if not LO <= opp["rating"] <= HI:
+            if g["end_time"] < ALL_FROM and not LO <= opp["rating"] <= HI:
                 continue
             result = "win" if me["result"] == "win" else "draw" if me["result"] in DRAWS else "loss"
             row = {
@@ -93,7 +95,7 @@ def main():
     out = ROOT / "my-games"
     out.mkdir(exist_ok=True)
     (out / f"{USER}-vs-{LO}-{HI}.pgn").write_text("\n\n".join(k[1] for k in kept) + "\n", encoding="utf-8")
-    print(f"{total} games read, {len(kept)} against {LO}-{HI} rated opponents saved, {len(fresh)} of them new.")
+    print(f"{total} games read, {len(kept)} saved, {len(fresh)} of them new.")
 
 
 if __name__ == "__main__":

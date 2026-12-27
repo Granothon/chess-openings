@@ -636,10 +636,11 @@
       return list.length ? '<div class="coach-sub">' + g[1] + '</div><ul class="plans change-' + g[0] + '">' +
         list.map(function (c) { return '<li>' + changeHtml(c) + '</li>'; }).join('') + '</ul>' : '';
     }).join('');
+    if (!groups && data.games.length) groups = '<div class="coach-sub">Openings</div><ul class="plans change-fixed"><li>No weak moves in the positions of the opening book.</li></ul>';
     el.innerHTML = '<h2 class="card-title">My latest games</h2>' +
       '<p class="drill-intro">' + (data.games.length ? 'Your ' + data.games.length + ' newest games: ' + count('win') + ' won, ' + count('draw') + ' drawn, ' +
         count('loss') + ' lost' + (onTime ? ' - ' + onTime + ' of them on time' : '') + '. ' : '') +
-      'Here are ' + data.items.length + ' positions where one move changed the game: find the better one. ' + mastered + ' mastered.</p>' +
+      'Here are ' + data.items.length + ' positions where one move changed the game, the newest first: find the better one. ' + mastered + ' mastered.</p>' +
       (data.tip ? '<p class="drill-tip">' + esc(data.tip) + '</p>' : '') +
       '<div class="coach-actions">' + (S.drill && S.drill.set === 'latest'
         ? '<button type="button" class="btn" data-act="drill-stop">Stop the drill</button>'
@@ -660,8 +661,7 @@
         'Left the book in ' + it.misses + ' of ' + it.met + (it.met === 1 ? ' game' : ' games'));
     }).join('');
     el.innerHTML = '<h2 class="card-title">My mistakes</h2>' +
-      '<p class="drill-intro">' + data.items.length + ' positions from your ' + data.games + ' games against ' + data.info.min + '-' + data.info.max +
-      ' rated players where your move was weaker than the book move. ' + mastered + ' mastered.</p>' +
+      '<p class="drill-intro">' + data.items.length + ' positions from your ' + data.games + ' games where your move was weaker than the book move. ' + mastered + ' mastered.</p>' +
       '<div class="coach-actions">' + (S.drill && S.drill.set === 'book'
         ? '<button type="button" class="btn" data-act="drill-stop">Stop the drill</button>'
         : '<button type="button" class="btn primary" data-act="drill">Practise my mistakes</button>') + '</div>' +

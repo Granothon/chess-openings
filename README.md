@@ -45,9 +45,10 @@ To fetch your newest games (needs Python 3 and an internet connection):
 python tools/update_games.py Kultainen 500 700
 ```
 
-The arguments are the chess.com user name and the lowest and highest opponent rating. The script
-does not evaluate moves. New mistakes that are missing from `js/data/my-evals.js` are still
-asked, but without a cost, even if the move was in fact sound.
+The arguments are the chess.com user name and the lowest and highest opponent rating. The rating
+limits apply to the older games only: from 26 December 2026 on every game is kept (`ALL_FROM` in
+the script). The script does not evaluate moves. New mistakes that are missing from
+`js/data/my-evals.js` are still asked, but without a cost, even if the move was in fact sound.
 
 ## My latest games
 
@@ -57,7 +58,8 @@ The **My latest games** card looks only at the newest batch of games:
 - openings that are **fixed** since the older games, **new** mistakes, and habits that are **still
   the old way**. This part is worked out in the browser every time the page opens.
 - a drill of turning points from the whole game, not only the opening: you get the position before
-  your mistake and look for the better move. The dots and rounds work as in My mistakes.
+  your mistake and look for the better move. The dots and rounds work as in My mistakes. The two
+  newest batches are kept, the newest first.
 
 `tools/update_games.py` marks the games it had not seen before as the new batch. The turning points
 do not update by themselves: they are picked with a chess engine and written by hand in

@@ -1,5 +1,6 @@
 /*
- * Turning points of the user's latest games (26 December 2026), for the "My latest games" card.
+ * Turning points of the user's latest games, for the "My latest games" card: first the batch of
+ * 27 December 2026, then the one of 26 December. Keep the two newest batches and drop older ones.
  *
  *   game      end of the chess.com link; the game itself is in my-games.js
  *   moves     the game up to the position that is asked
@@ -10,8 +11,195 @@
  * The moves were checked with Stockfish 19 on lichess.org/analysis (depth 13-30).
  */
 window.MY_LATEST = {
-  tip: "In 7 of these positions something of yours was already under attack, and your move did not deal with it. Before every move, ask: what does the last move attack?",
+  tip: "Big mistakes went down from 2.4 to 1.1 per game, and you leave fewer pieces under attack. Next step: in 6 of the 16 new positions something was free to take, and you played another move. Before every move, ask: what is not protected?",
   positions: [
+    // 27 December 2026
+    {
+      game: "190908286470",
+      opponent: 487,
+      title: "Two pieces to take - which one?",
+      moves: "e4 e5 Nf3 Nc6 Bc4 d5 exd5 Nd4 Nxe5 Bf5 Nc3 Qg5 O-O Bd6 f4 Qh5 Bb5+ Nxb5",
+      played: "Nxb5",
+      best: "Qxh5",
+      cost: 640,
+      why: "Black's knight has just taken your bishop, but Black's queen on h5 stands unprotected in front of your own queen. Always look for the biggest piece you can take first.",
+      bad: "10. Nxb5 took the knight and let the queen go: 10... Qxd1 exchanged the queens. The queen was free on the move before as well."
+    },
+    {
+      game: "190867299906",
+      opponent: 469,
+      title: "Look along the long diagonal",
+      moves: "d4 Nf6 Bf4 g6 Nf3 Bg7 e3 O-O Bd3 d6 c4 Bg4 a4 Nc6 Bc2 Qd7 Nc3 Nb4 Be4 d5 Ne5 Bxd1 Nxd7 Nxd7 Nxd5 Bg4 Nxb4 f5 Bxb7 Rab8 Bd5+ Kh8 Nc6 Rxb2 Nxe7 Re2+ Kf1 Nb6 Bxc7 Nxd5 cxd5 f4 Bxf4 Bxd4 Nc6",
+      played: "Bxe3",
+      best: "Bxa1",
+      cost: 929,
+      why: "The bishop on d4 sees all the way to the rook on a1, and nothing protects it. Before you take a pawn, check what else the piece can take.",
+      bad: "23... Bxe3 took a pawn, and after 24. Bxe3 Rxe3 White kept the rook."
+    },
+    {
+      game: "190909097432",
+      opponent: 548,
+      title: "The queen attacks your knight",
+      moves: "e4 c6 Nf3 d5 exd5 cxd5 c3 a6 d4 b5 Nbd2 Bb7 b4 Nf6 Bd3 a5 a3 axb4 cxb4 Nc6 O-O e6 h3 Bd6 Re1 O-O Nb3 Nh5 Bg5 Qc7 g4 Bf4 gxh5 Bxg5 Nxg5 h6 Nf3 Qf4 Nc5 Nxd4 Nxd4 Qh4 Nxb7 Qxh3 Qf3 Qh4 Bxb5 Qxd4 Bc6 Rac8 Rec1 Rc7 Nc5 Rfc8 Nb3 Qe5 Re1 Qg5+ Kf1 Rxc6 Nd4 Rc1 Raxc1 Rxc1 Rxc1 Qxc1+ Kg2 Qg5+ Kf1 Qd2",
+      played: "Qe2",
+      best: "Ne2",
+      also: ["Nb3", "Nb5", "Qg4"],
+      cost: 494,
+      why: "The black queen attacks the knight on d4, and nothing protects it. Move it to a safe square and you stay far ahead.",
+      bad: "36. Qe2 attacked the queen, but Black just moved it with a capture: 36... Qxd4. You were winning, and now it was equal."
+    },
+    {
+      game: "190909097432",
+      opponent: 548,
+      title: "Check! Which move does two things?",
+      moves: "e4 c6 Nf3 d5 exd5 cxd5 c3 a6 d4 b5 Nbd2 Bb7 b4 Nf6 Bd3 a5 a3 axb4 cxb4 Nc6 O-O e6 h3 Bd6 Re1 O-O Nb3 Nh5 Bg5 Qc7 g4 Bf4 gxh5 Bxg5 Nxg5 h6 Nf3 Qf4 Nc5 Nxd4 Nxd4 Qh4 Nxb7 Qxh3 Qf3 Qh4 Bxb5 Qxd4 Bc6 Rac8 Rec1 Rc7 Nc5 Rfc8 Nb3 Qe5 Re1 Qg5+ Kf1 Rxc6 Nd4 Rc1 Raxc1 Rxc1 Rxc1 Qxc1+ Kg2 Qg5+ Kf1 Qd2 Qe2 Qxd4 b5 Qa1+ Kg2 Qxa3 b6 Qa8 Qb2 d4+",
+      played: "Kg1",
+      best: "b7",
+      cost: 424,
+      why: "Do not look only at king moves. The pawn steps into the diagonal, stops the check and attacks the queen, one square away from becoming a queen itself.",
+      bad: "41. Kg1 got out of the check, but it gave Black time for 41... Qe4 and checks that do not end. Black missed that too, but you were already short of time."
+    },
+    {
+      game: "190908286470",
+      opponent: 487,
+      title: "A free pawn on e5?",
+      moves: "e4 e5 Nf3 Nc6 Bc4 d5 exd5 Nd4",
+      played: "Nxe5",
+      best: "Nxd4",
+      cost: 379,
+      why: "Exchange the knight first: after 5... exd4 you are a pawn ahead and can castle. When a pawn looks free, ask what the opponent plays after you take it.",
+      bad: "5. Nxe5 is an old trap: 5... Qg5 attacks the knight on e5 and the pawn on g2 at the same time. Black missed it, but played it one move later."
+    },
+    {
+      game: "190878932202",
+      opponent: 594,
+      title: "The king attacks your knight",
+      moves: "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 h3 d6 O-O Be6 Bxe6 fxe6 Bg5 Qe7 c3 d5 Bxf6 Qxf6 Re1 dxe4 Rxe4 Rf8 d4 exd4 cxd4 Nxd4 Qa4+ c6 Rxd4 Bxd4 Qxd4 e5 Qxe5+ Qxe5 Nxe5 Rd8 Nc3 Rd2 Re1 Kd8 Nc4 Rdxf2 Rd1+ Kc7 Ne3 Rxb2 a4 Rff2 Rf1 Rfe2 Rf7+ Kb6 Nc4+ Kc5 Nxb2 Rxb2 Rf5+ Kc4 Nd1 Ra2 Rf4+ Kc5 Nc3 Ra1+ Rf1 Ra3 Rf5+ Kc4",
+      played: "Rf3",
+      best: "Ne4",
+      cost: 617,
+      why: "Black's king and rook both attack the knight, so move it. With a rook and a knight against a rook you can still play for a win.",
+      bad: "36. Rf3 protected the knight only once: 36... Rxc3 37. Rxc3+ Kxc3 took all the pieces off, and Black's king was much closer to the pawns."
+    },
+    {
+      game: "190960842628",
+      opponent: 528,
+      title: "What does the knight on d7 hold back?",
+      moves: "d4 g6 Nf3 Nf6 Nc3 Bg7 Bg5 O-O e4 d6 e5 dxe5 dxe5 Qxd1+ Rxd1 Nfd7 Bxe7 Re8 Nd5 c6 Nc7 Rxe7 Nxa8",
+      played: "Nxe5",
+      best: "Re8",
+      also: ["Kf8", "Nf8", "Na6"],
+      cost: 393,
+      why: "The knight blocks the d-file, where White's rook is waiting. First guard your last rank. If 13. Nc7, then 13... Re7, and the knight has nothing better than to go back to the corner.",
+      bad: "12... Nxe5 won a pawn but opened the d-file: after 13. Rd8+ Bf8 White's rook pinned one of your bishops and attacked the other."
+    },
+    {
+      game: "190867299906",
+      opponent: 469,
+      title: "The knight stands on the edge",
+      moves: "d4 Nf6 Bf4 g6 Nf3 Bg7 e3 O-O Bd3 d6 c4 Bg4 a4 Nc6 Bc2 Qd7 Nc3 Nb4 Be4 d5 Ne5 Bxd1 Nxd7 Nxd7 Nxd5 Bg4 Nxb4 f5 Bxb7 Rab8 Bd5+ Kh8 Nc6 Rxb2 Nxe7 Re2+ Kf1 Nb6 Bxc7 Nxd5 cxd5 f4 Bxf4 Bxd4 Nc6 Bxe3 Bxe3 Rxe3 h3 Bd7 Nxa7 Re5 Re1 Rxe1+ Kxe1 Re8+ Kf1 Bxa4 Kg1 Re1+ Kh2 Rxh1+ Kxh1 Bd7 d6 Kg7 g4 Kf7 f4 Ke6 f5+ gxf5 gxf5+ Kxf5 h4 Ke6 Kh2 Kxd6 Kg3",
+      played: "Ke7",
+      best: "Kc7",
+      also: ["Kc5", "Ke5"],
+      cost: 649,
+      why: "The knight on a7 has no safe square: your bishop covers b5, c6 and c8. The king walks to b6 and takes it.",
+      bad: "40... Ke7 let the knight live, and most of your advantage was gone. You won this game because White ran out of time."
+    },
+    {
+      game: "190867299906",
+      opponent: 469,
+      title: "Two of your pieces are attacked",
+      moves: "d4 Nf6 Bf4 g6 Nf3 Bg7 e3 O-O Bd3 d6 c4 Bg4 a4 Nc6 Bc2 Qd7 Nc3 Nb4 Be4 d5 Ne5 Bxd1 Nxd7 Nxd7 Nxd5",
+      played: "Bg4",
+      best: "Nxd5",
+      also: ["Nc2+"],
+      cost: 480,
+      why: "White attacks the bishop on d1 and the knight on b4, so save one of them with a capture. After 14. Bxd5 c6 you attack the bishop, and you stay a piece ahead.",
+      bad: "13... Bg4 saved the bishop, but 14. Nxb4 took the knight."
+    },
+    {
+      game: "190878932202",
+      opponent: 594,
+      title: "A check or a pawn?",
+      moves: "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 h3 d6 O-O Be6 Bxe6 fxe6 Bg5 Qe7 c3 d5 Bxf6 Qxf6 Re1 dxe4 Rxe4 Rf8 d4 exd4 cxd4 Nxd4 Qa4+ c6 Rxd4 Bxd4 Qxd4 e5 Qxe5+ Qxe5 Nxe5 Rd8 Nc3 Rd2 Re1 Kd8 Nc4 Rdxf2 Rd1+ Kc7 Ne3 Rxb2 a4 Rff2 Rf1 Rfe2 Rf7+ Kb6 Nc4+ Kc5 Nxb2 Rxb2",
+      played: "Rf5+",
+      best: "Rxg7",
+      cost: 314,
+      why: "The pawn on g7 is free, and h7 is next. A check is useful only if it makes something better for you.",
+      bad: "30. Rf5+ drove the king to c4, where it attacked your knight. Black's king became the strongest piece on the board."
+    },
+    {
+      game: "190878932202",
+      opponent: 594,
+      title: "Exchange the queens or keep them?",
+      moves: "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 h3 d6 O-O Be6 Bxe6 fxe6 Bg5 Qe7 c3 d5 Bxf6 Qxf6 Re1 dxe4 Rxe4 Rf8 d4 exd4 cxd4 Nxd4 Qa4+ c6 Rxd4 Bxd4 Qxd4 e5",
+      played: "Qxe5+",
+      best: "Qc4",
+      also: ["Qd3", "Qe4", "Qe3", "Qb4"],
+      cost: 326,
+      why: "The queen is attacked, but you do not have to exchange it. You have two knights for a rook and a pawn, and Black's king is still in the centre. Bring out the knight on b1 next.",
+      bad: "18. Qxe5+ won a pawn, but after 18... Qxe5 19. Nxe5 Rd8 Black's rooks took the open file and came to your second rank."
+    },
+    {
+      game: "190878932202",
+      opponent: 594,
+      title: "Open the centre or develop first?",
+      moves: "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 h3 d6 O-O Be6 Bxe6 fxe6 Bg5 Qe7 c3 d5 Bxf6 Qxf6 Re1 dxe4 Rxe4 Rf8",
+      played: "d4",
+      best: "Nbd2",
+      also: ["Qe2", "Qf1", "b4", "a4"],
+      cost: 267,
+      why: "The rook on a1 and the knight on b1 still stand at home. Bring them out first: Black's doubled pawns on e6 and e5 do not run away.",
+      bad: "13. d4 opened the centre for Black's pieces: the bishop on c5, the queen on f6 and the rook on f8 all point towards your king."
+    },
+    {
+      game: "190909097432",
+      opponent: 548,
+      title: "Why is the pawn on b4 weak?",
+      moves: "e4 c6 Nf3 d5 exd5 cxd5 c3 a6 d4 b5 Nbd2 Bb7 b4 Nf6 Bd3 a5 a3 axb4 cxb4 Nc6 O-O e6 h3 Bd6",
+      played: "Re1",
+      best: "Nb3",
+      also: ["Bxb5", "Bb2"],
+      cost: 262,
+      why: "The a3-pawn cannot recapture on b4, because the rook on a1 would be lost. From b3 the knight protects that rook, and b4 is safe again.",
+      bad: "13. Re1 left it as it was: 13... Nxb4 14. axb4 Rxa1. Black did not see it."
+    },
+    {
+      game: "190909097432",
+      opponent: 548,
+      title: "Is something free here?",
+      moves: "e4 c6 Nf3 d5 exd5 cxd5 c3 a6 d4 b5 Nbd2 Bb7 b4 Nf6 Bd3 a5",
+      played: "a3",
+      best: "Bxb5+",
+      also: ["Ne5"],
+      cost: 132,
+      why: "Black moved the a-pawn from a6 to a5, and now nothing protects the pawn on b5. After every move, ask what it stopped protecting.",
+      bad: "9. a3 was a careful move, but it left a whole pawn on the board."
+    },
+    {
+      game: "190906899132",
+      opponent: 497,
+      title: "How do you get your pawn back?",
+      moves: "d4 Nf6 Bf4 g6 e3 Bg7 Nf3 c6 Bd3 O-O O-O Re8 Nc3 d6 Re1 Bg4 a4 Nbd7 h3 Bxf3 Qxf3 e5 dxe5 dxe5 Bg3 e4 Nxe4 Nxe4 Bxe4",
+      played: "f5",
+      best: "Nc5",
+      also: ["Qe7", "Bxb2"],
+      cost: 160,
+      why: "The knight attacks the bishop on e4, and next your own bishop takes on b2. Then the game is equal.",
+      bad: "15... f5 also attacked the bishop, but it opened the diagonal to your king: a few moves later White had a bishop on e6 with check."
+    },
+    {
+      game: "190880755334",
+      opponent: 151,
+      title: "The bishop went back. What is free?",
+      moves: "e4 c6 Bc4 d5 Bb3",
+      played: "Nf6",
+      best: "dxe4",
+      cost: 152,
+      why: "With 3. Bb3 White did not take on d5 and did not protect e4. Just take the pawn: that is one reason why 2. Bc4 does not work well against the Caro-Kann.",
+      bad: "3... Nf6 is a normal developing move, but 4. e5 attacks the knight and the free pawn is gone."
+    },
+    // 26 December 2026
     {
       game: "190851750456",
       opponent: 512,

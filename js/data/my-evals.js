@@ -1,7 +1,7 @@
 /*
  * What the user's own non-book moves cost compared with the best move, in hundredths of a pawn.
  * Each row: [moves leading to the position, { move played: cost }].
- * Source: Lichess cloud evaluations, with chessdb.cn where Lichess had none (25-26 December 2026).
+ * Source: Lichess cloud evaluations, with chessdb.cn where Lichess had none (25-27 December 2026).
  * Moves that are missing here are treated as "not evaluated" and stay in the drill.
  */
 window.MY_EVALS = [
@@ -17,7 +17,7 @@ window.MY_EVALS = [
   ['e4 e5 Nf3 Nc6', { d4: 15, c3: 40 }],
   ['e4 e5 Nf3 Nc6 Bc4 h6', { c3: 34, 'O-O': 17 }],
   ['e4 e5 Nf3 Nc6 Bc4 Nf6', { d4: 10, Nc3: 10 }],
-  ['e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5', { Nc3: 0, Ng5: 63 }],
+  ['e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5', { Nc3: 0, Ng5: 63, h3: 0 }],
   ['e4 e5 Nf3 Nc6 Bc4 d6 c3 Nf6', { d4: 80, Qe2: 68 }],
   ['e4 e5 Nf3 Nc6 Bc4 d6 c3 Bg4', { d4: 11, b4: 61 }],
   ['e4 e5 Nf3 Nc6 Bc4 d6 c3 Nf6 d3 Be6', { b4: 190 }],
@@ -40,5 +40,6 @@ window.MY_EVALS = [
   ['e4 c6 Qf3 d5 exd5 cxd5 c4', { Nf6: 54 }],
   ['d4 g6 e4', { Nf6: 71 }],
   ['d4 Nf6 Nf3 g6 e3', { Ne4: 43 }],
+  ['d4 Nf6 Bf4 g6 e3 Bg7 Nf3', { c6: 14 }],
   ['d4 Nf6 c4 g6 Nf3', { d6: 20 }]
 ];
