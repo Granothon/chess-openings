@@ -469,6 +469,41 @@
       ])
     },
     {
+      id: 'club-ck-bc4-bb3',
+      name: '2.Bc4 with 3.Bb3',
+      key: '2.Bc4 d5 3.Bb3 dxe4',
+      eco: 'B10',
+      summary: "Instead of exchanging on d5, White takes the bishop back and leaves e4 without protection. Take the pawn, develop with gain of time and keep it: Black is a healthy pawn ahead after a few moves.",
+      plans: [
+        "Black: 3...dxe4 first, then ...Nf6 and ...Bf5 to protect the pawn on e4.",
+        "If White plays 4.Qh5, the queen and the bishop both aim at f7. Answer 4...g6 and ...Nf6 next, never 4...Nf6 at once: 5.Qxf7+.",
+        "A pawn ahead you need nothing special: ...e6, ...Nbd7, ...Be7 and castle."
+      ],
+      moves: plain('e4 c6 Bc4 d5').concat([
+        ['Bb3', "The bishop goes back before anything is exchanged. Now nothing protects the pawn on e4."],
+        ['dxe4', "Take it! The pawn is free, and White has no quick way to win it back.",
+          { alt: {
+            'Nf6': "It develops, but White answers 4.e5: the knight is attacked and the free pawn is gone. Take on e4 first.",
+            'e6': "Solid, but it shuts in your bishop, and the pawn on e4 was free.",
+            'd4': "This closes the centre and lets White keep the pawn on e4. Take it instead."
+          } }],
+        ['Nc3', "White develops and attacks the pawn on e4."],
+        ['Nf6', "The knight protects e4 and develops at the same time."],
+        ['Qe2', "White attacks the pawn a second time."],
+        ['Bf5', "The bishop protects e4 again. Two attackers, two defenders: the pawn stays yours.",
+          { alt: {
+            'Bg4': "It attacks the queen, but the pawn on e4 needs help: after 6.Qc4 the queen looks at f7, and White wins the pawn back.",
+            'e5': "The pawn on e4 falls: 6.Nxe4. Protect it with the bishop instead."
+          } }],
+        ['f3', "White offers to exchange the pawn to open lines for the pieces."],
+        ['exf3', "Exchange it. You stay a pawn ahead."],
+        ['Nxf3', "White has some development for the pawn, but no real threats."],
+        ['e6', "The bishop on f5 is already outside, so this move shuts in nothing. It also closes the diagonal from b3 to f7."],
+        ['d4', "White takes the centre."],
+        ['Nbd7', "The last knight comes out. ...Be7 and castling come next, and Black is simply a pawn ahead."]
+      ])
+    },
+    {
       id: 'club-ck-e5',
       name: '2.e5 (early push)',
       key: '2.e5 d5 3.exd6 exd6',
