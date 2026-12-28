@@ -639,7 +639,7 @@
     if (!groups && data.games.length) groups = '<div class="coach-sub">Openings</div><ul class="plans change-fixed"><li>No weak moves in the positions of the opening book.</li></ul>';
     el.innerHTML = '<h2 class="card-title">My latest games</h2>' +
       '<p class="drill-intro">' + (data.games.length ? 'Your ' + data.games.length + ' newest games: ' + count('win') + ' won, ' + count('draw') + ' drawn, ' +
-        count('loss') + ' lost' + (onTime ? ' - ' + onTime + ' of them on time' : '') + '. ' : '') +
+        count('loss') + ' lost' + (onTime ? ' (' + onTime + ' on time)' : '') + '. ' : '') +
       'Here are ' + data.items.length + ' positions where one move changed the game, the newest first: find the better one. ' + mastered + ' mastered.</p>' +
       (data.tip ? '<p class="drill-tip">' + esc(data.tip) + '</p>' : '') +
       '<div class="coach-actions">' + (S.drill && S.drill.set === 'latest'

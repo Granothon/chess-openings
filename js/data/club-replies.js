@@ -39,6 +39,18 @@
     ['c3', "The usual Italian plan: prepare d2-d4 and open a path for the queen to b3."]
   ]);
 
+  var knights = plain('e4').concat([
+    ['Nc6', "The Nimzowitsch Defence. Black develops a knight and does not fight for the centre with a pawn yet."],
+    ['Nf3', "Develop as usual. If Black now plays 2...e5, you are in the Italian Game.",
+      { alt: { 'd4': "Also very good. We play 2.Nf3 because 2...e5 then leads to the Italian Game that you know." } }],
+    ['Nf6', "Black attacks e4 with the second knight."],
+    ['e5', "The pawn moves forward and attacks the knight.",
+      { alt: {
+        'Nc3': "Solid, but the knight on f6 can be chased at once: 3.e5.",
+        'd3': "It protects e4, but it is too modest. 3.e5 attacks the knight and wins time."
+      } }]
+  ]);
+
   add('italian', [
     {
       id: 'club-scandinavian',
@@ -321,6 +333,67 @@
         ['h6', "And Black prevents Bg5."],
         ['Nbd2', "On to f1 and g3. A calm position with a clear plan for White."]
       ])
+    },
+    {
+      id: 'club-nimzo-nd5',
+      name: '1...Nc6 Nimzowitsch: 3...Nd5',
+      key: '1...Nc6 2.Nf3 Nf6 3.e5 Nd5',
+      eco: 'B00',
+      summary: "Black brings out the knights and leaves the centre to you. Chase the f6-knight with your pawns: every pawn move wins time, and you get more space.",
+      plans: [
+        "White: e5, d4 and c4 push the knight back to b6. Then develop with Nc3, Bd3 and O-O.",
+        "If Black plays 2...e5, you are in the Italian Game: 3.Bc4. After 2...d6 take the centre with 3.d4.",
+        "After 2...d5 exchange: 3.exd5 Qxd5 4.Nc3 attacks the queen and wins time."
+      ],
+      moves: knights.concat([
+        ['Nd5', "The best square in the centre, but the knight will not stay there long."],
+        ['d4', "Protects e5 and opens a path for the bishop on c1.",
+          { alt: {
+            'Bc4': "It attacks the knight, but 4...Nb6 attacks your bishop and wins the time back. Pawns first: 4.d4.",
+            'c4': "Just as good: 4...Nb6 5.d4 leads to the same position. Here we play 4.d4 first."
+          } }],
+        ['d6', "Black attacks your strong pawn on e5."],
+        ['c4', "The pawn attacks the knight and takes more space."],
+        ['Nb6', "The knight has moved three times and now stands at the edge of the game."],
+        ['exd6', "A simple solution: exchange before Black puts more pressure on e5."],
+        ['exd6', "Black takes back and opens the way for the f8-bishop."],
+        ['Nc3', "The knight develops and controls d5."],
+        ['Be7', "Black prepares to castle."],
+        ['h3', "Now the bishop from c8 cannot come to g4 and pin your knight."],
+        ['O-O', "Black castles."],
+        ['Bd3', "The bishop looks at h7, and you castle next. White has more space and the easier game."]
+      ])
+    },
+    {
+      id: 'club-nimzo-ne4',
+      name: '1...Nc6 Nimzowitsch: 3...Ne4',
+      key: '3.e5 Ne4 4.d3 Nc5 5.d4 Ne6 6.d5',
+      eco: 'B00',
+      summary: "The knight goes forward to e4, where it has no support. Your pawns chase it from square to square, until one pawn attacks both black knights at once.",
+      plans: [
+        "White: d3, d4 and d5. Each pawn move attacks a knight, so Black has no time to develop.",
+        "After 6.d5 one of the two knights is lost. If one of them moves away, take the other one.",
+        "If the knight goes to a6 instead (5...Na6), 6.d5 still chases the knight on c6."
+      ],
+      moves: knights.concat([
+        ['Ne4', "An active square, but no black piece or pawn protects the knight there."],
+        ['d3', "Attack it at once.",
+          { alt: {
+            'd4': "A natural move, but it gives Black time to support the knight with 4...d5. Attack it first: 4.d3.",
+            'Nc3': "This lets Black exchange the badly placed knight. Chase it with 4.d3 instead."
+          } }],
+        ['Nc5', "The knight has to move again."],
+        ['d4', "The same pawn attacks it once more.",
+          { alt: { 'Nc3': "A good developing move, but you can win even more time: 5.d4 attacks the knight again." } }],
+        ['Ne6', "This looks safe, but now both knights stand on squares that a pawn on d5 attacks."],
+        ['d5', "The fork! One pawn attacks two knights, and only one of them can get away.",
+          { alt: { 'Bc4': "A normal developing move, but it gives Black time for 6...d5. The fork 6.d5 wins a knight." } }],
+        ['d6', "Black attacks e5 and hopes for a pawn or two in return."],
+        ['dxc6', "Take the knight.",
+          { alt: { 'dxe6': "This wins a knight too, but 7...Bxe6 helps Black to develop the bishop. 7.dxc6 is a little better." } }],
+        ['bxc6', "Black takes back, but only a pawn."],
+        ['Bc4', "Develop with an eye on e6 and f7. White is a whole knight ahead for one pawn."]
+      ])
     }
   ]);
 
@@ -336,6 +409,42 @@
   ]);
 
   add('caro-kann', [
+    {
+      id: 'club-ck-bf5-ng5',
+      name: 'Classical with 5.Ng5',
+      key: '3.Nc3 dxe4 4.Nxe4 Bf5 5.Ng5',
+      eco: 'B18',
+      summary: "Instead of the usual 5.Ng3, White jumps forward and looks at f7. The attack is not dangerous if you close the diagonal with ...e6 and develop calmly.",
+      plans: [
+        "Black: ...e6 first, then ...Be7, ...Nf6 and castle. After that ...c5 attacks White's centre.",
+        "If White gives up a knight with 7.Nxf7 Kxf7 8.Ne5+, go back with 8...Ke8. You are a piece ahead for one pawn.",
+        "In that line never go forward: 8...Kf6 9.g4 attacks your bishop, and White wins the piece back with a strong attack."
+      ],
+      moves: plain('e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5').concat([
+        ['Ng5', "The knight avoids your bishop and looks at f7. White has now moved it three times."],
+        ['e6', "The pawn closes the diagonal from c4 to f7 and opens the way for your bishop on f8.",
+          { alt: {
+            'e5': "This opens the diagonal to f7: after 6.Bc4 the bishop and the knight both attack it.",
+            'h6': "Playable, but 6.Nxf7 Kxf7 brings your king out. 5...e6 is calmer.",
+            'Nf6': "A sound developing move too, but 5...e6 first makes f7 safe from a bishop on c4."
+          } }],
+        ['N1f3', "The other knight protects g5 and may go on to e5."],
+        ['Be7', "The bishop develops and attacks the knight on g5.",
+          { alt: {
+            'Nf6': "One move too early: 7.Ne5 attacks f7 a second time, and only your king protects it.",
+            'h6': "Strong as well: the knight has to leave. 6...Be7 also attacks it, and develops a piece."
+          } }],
+        ['Bd3', "White offers to exchange the bishops."],
+        ['Bxd3', "Fine: White's most dangerous attacking piece leaves the board."],
+        ['Qxd3', "The queen takes back."],
+        ['Nf6', "The knight develops, and you are ready to castle.",
+          { alt: { 'Bxg5': "After 9.Bxg5 White's bishop attacks your queen and develops at the same time." } }],
+        ['O-O', "White castles."],
+        ['O-O', "Your king is safe, and f7 has a second defender."],
+        ['Ne4', "The knight goes back to the centre: the attack is over."],
+        ['Nbd7', "The last knight comes out and prepares ...c5. The position is equal, and you have no weaknesses."]
+      ])
+    },
     {
       id: 'club-ck-nf3-d4',
       name: '2.Nf3 Exchange: 4.d4',

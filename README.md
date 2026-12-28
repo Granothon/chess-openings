@@ -22,9 +22,9 @@ Double-click `index.html`. That is all - there is nothing to install and no buil
 | King's Indian Defence | Black | Mar del Plata, Exchange, Petrosian, Gligoric, Sämisch, Four Pawns, Averbakh, Fianchetto |
 
 On top of these, the Italian Game, the Caro-Kann and the King's Indian have a group called
-**What club players play**: 23 variations for the replies that 500-700 rated opponents really
-choose, such as the Scandinavian, the Philidor, the Petrov, 2...f6, 2.Nf3 and 2.Bc4 against the
-Caro-Kann, and the London System against the King's Indian.
+**What club players play**: 26 variations for the replies that 500-700 rated opponents really
+choose, such as the Scandinavian, the Philidor, the Petrov, 2...f6, 1...Nc6, 2.Nf3 and 2.Bc4
+against the Caro-Kann, and the London System against the King's Indian.
 
 Every opening can be played from either side, so you can also practise *meeting* it.
 
