@@ -1,6 +1,6 @@
 /*
  * Turning points of the user's latest games, for the "My latest games" card: first the
- * batch of 28-29 December 2026 (15 games on the user name re***, all 10-minute games), then the
+ * batch of 28-29 December 2026 (19 games on the user name re*** and 3 five-minute games on ku***), then the
  * evening batch of 28 December 2026 (4 games on ku***). Keep the two newest batches and drop
  * older ones.
  *
@@ -17,9 +17,77 @@
  * The moves were checked with Stockfish 19 on lichess.org/analysis (depth 13-30).
  */
 window.MY_LATEST = {
-  tip: "You played these 15 games with 10 minutes each and lost none on time: 9 won, 2 drawn, 4 lost. The opening went well again: 27 of your 32 moves were book moves, and the other 5 were sound. In 5 of the 6 games you did not win, you were clearly ahead at some point. Both draws were won games: in one you had a queen against a lone king and missed mate in one, in the other you pushed a pawn into stalemate, and both times you moved in 1 to 3 seconds with more than 2 minutes left. When you are winning, slow down, and before every move ask what the opponent can do after it. Then practise one thing until it is automatic: checkmate with king and queen against a lone king.",
+  tip: "You played 22 games: 16 with 10 minutes (9 won, 2 drawn, 5 lost), 3 with 5 minutes (2 won, 1 lost) and 3 with 3 minutes (2 won, 1 lost on time). The opening went well again: 36 of your 43 moves were book moves, and the other 7 were sound. In 8 of the 9 games you did not win, you were clearly better at some point. Four of them were as good as won: twice you missed mate in one, once you gave away the queen two moves from mate, and once you pushed a pawn into stalemate. Three of those four moves you played in 1 to 10 seconds with more than 2 minutes left. The fourth came with 7 seconds left, after four moves had used more than 2 of your 3 minutes. So when you are winning and have time, slow down: before every move, also before a check, ask what the opponent can do after it. A 3-minute game has no time for that question, so learn it in the long games first. Then practise one thing until it is automatic: checkmate with king and queen against a lone king.",
   positions: [
-    // 28-29 December 2026 (re***)
+    // 28-29 December 2026 (re***, the newest game on ku***)
+    {
+      game: "191188889664",
+      opponent: 528,
+      title: "You are hunting the white king. Which check is safe?",
+      moves: "e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 Nf3 c5 Bg5 Be7 Qd2 cxd4 Bxe7 Qxe7 Nxd4 Nc6 c3 Nxe5 O-O Nf6 Re1 Nc4 Qg5 Nxb2 Qxg7 Rg8 Qh6 Nd3 Nxe6 Nxe1 Nc7+ Qxc7 Qxf6 Rxg2+ Kf1 Qxh2 Qh8+ Ke7 Qxa8 Qg1+ Ke2 Qxf2+ Kd1",
+      played: "Qd2+",
+      best: "Qe2+",
+      also: ["Qc2+", "Qf3+"],
+      cost: 2000,
+      why: "24... Qe2+ 25. Kc1 Qc2 is checkmate: your knight on e1 protects the queen on c2. The checks on c2 and f3 also mate in two. Before you give a check, look at what can take the queen on her new square.",
+      bad: "24... Qd2+ put the queen on a square the knight on b1 protects: 25. Nxd2. You were two moves from mate and lost the queen for nothing, and then the game. You had almost 3 minutes left and used 10 seconds."
+    },
+    {
+      game: "191184063510",
+      opponent: 282,
+      title: "Your pawn attacks the knight on g4, and it did not move",
+      moves: "e4 e5 Nf3 f6 Bc4 g6 c3 Ne7 d4 d5 exd5 c6 dxc6 Nexc6 O-O exd4 Re1+ Ne5 Nxd4 Qb6 b4 Be7 Bf4 Ng4 h3 Nc6",
+      played: "Qb3",
+      best: "hxg4",
+      cost: 250,
+      why: "Take it: 14. hxg4. The bishop on c8 takes the pawn back, and you have a knight for a pawn. When you attack a piece and it stays, look first if you can just take it.",
+      bad: "14. Qb3 was still winning, but the knight stayed on the board. You thought for 20 seconds here and had 20 seconds left for the rest of the game. In a 3-minute game, take the free piece at once."
+    },
+    {
+      game: "191184063510",
+      opponent: 282,
+      title: "Black's queen took your rook. Look at the black king first",
+      moves: "e4 e5 Nf3 f6 Bc4 g6 c3 Ne7 d4 d5 exd5 c6 dxc6 Nexc6 O-O exd4 Re1+ Ne5 Nxd4 Qb6 b4 Be7 Bf4 Ng4 h3 Nc6 Qb3 Nxd4 cxd4 Qxd4 Bf7+ Kf8 hxg4 Qxa1",
+      played: "Bd6",
+      best: "Bh6#",
+      cost: 1000,
+      why: "18. Bh6 is checkmate. The bishop on f7 takes e8 and g8 from the king, the bishop on h6 takes g7, and your queen protects the bishop on f7. Before you answer a capture, look at every check you have.",
+      bad: "18. Bd6 put the bishop on a square the bishop on e7 attacks, and it was taken: 18... Bxd6. You had 7 seconds left, and the game was lost on time two moves later. The time went earlier: moves 11 to 14 took more than 2 of your 3 minutes."
+    },
+    {
+      game: "191182118686",
+      opponent: 642,
+      title: "White pushed a pawn to g4. Is it protected?",
+      moves: "e4 c6 Nf3 d5 exd5 cxd5 d4 Nc6 Nc3 Nf6 Bb5 Bd7 g4",
+      played: "e6",
+      best: "Bxg4",
+      cost: 200,
+      why: "No. Your bishop and your knight both attack g4, and nothing protects it. Take it with the bishop: 7... Bxg4 also pins the knight on f3 to the queen. Not 7... Nxg4, because then the knight no longer protects d5, and White takes that pawn.",
+      bad: "7... e6 was a normal move, but it left a free pawn on the board. When the opponent pushes a pawn towards your pieces, first count what attacks it and what protects it."
+    },
+    {
+      game: "191182118686",
+      opponent: 642,
+      title: "White pushed a pawn to c4. What happens if you take it?",
+      moves: "e4 c6 Nf3 d5 exd5 cxd5 d4 Nc6 Nc3 Nf6 Bb5 Bd7 g4 e6 g5 Ne4 O-O Nxc3 bxc3 Be7 Bxc6 Bxc6 Qd3 O-O h4 f6 gxf6 Bxf6 c4",
+      played: "Rc8",
+      best: "dxc4",
+      cost: 390,
+      why: "15... dxc4 does three things: it takes a pawn, it attacks the queen, and it opens the line of your bishop on c6 to the knight on f3. The queen has to move, and then your bishop takes the knight: for example 16. Qxc4 Bxf3, and you are a knight ahead.",
+      bad: "15... Rc8 was not bad, but it won nothing. Your pawn on d5 stood in front of your own bishop. When a pawn of yours can capture, look at what stands behind it."
+    },
+    {
+      game: "191182118686",
+      opponent: 642,
+      title: "The knight attacks your queen and your rook",
+      moves: "e4 c6 Nf3 d5 exd5 cxd5 d4 Nc6 Nc3 Nf6 Bb5 Bd7 g4 e6 g5 Ne4 O-O Nxc3 bxc3 Be7 Bxc6 Bxc6 Qd3 O-O h4 f6 gxf6 Bxf6 c4 Rc8 Bg5 Bxg5 Nxg5 g6 Nxe6",
+      played: "Rf3",
+      best: "Qxh4",
+      also: ["dxc4", "Qd7", "Qf6"],
+      cost: 870,
+      why: "Save the queen: she is worth much more than the rook. The best square is h4: 18... Qxh4 takes a pawn and stands next to the white king, and the game is still good for you.",
+      bad: "18... Rf3 attacked the white queen, but your own queen was still attacked: 19. Nxd8 Rxd3 20. Nxc6. You got a queen for a queen, but the knight took your bishop as well, and a pawn attacked your rook on d3. You came out a rook behind. When two of your pieces are attacked, move the more valuable one."
+    },
     {
       game: "191177018818",
       opponent: 614,

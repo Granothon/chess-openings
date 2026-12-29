@@ -434,5 +434,12 @@ window.MY_GAMES = {"user": "ku***+re***", "min": 500, "max": 700, "updated": "20
   {"s":"b","r":"loss","d":"2026-12-29","u":"https://www.chess.com/game/live/191177018818","m":"e4 c6 Bc4 d5 exd5 cxd5 Bb5+ Bd7 Bxd7+ Nxd7 Qf3 Ngf6 d4 e6 Bg5 Be7 Bxf6 Bxf6 c4 Bxd4 cxd5 Qa5+ Nd2 Qxd5","new":1},
   {"s":"w","r":"win","d":"2026-12-29","u":"https://www.chess.com/game/live/191178057004","m":"e4 c5 Nf3 b6 Bc4 e6 c3 Nc6 d4 d5 exd5 exd5 Qe2+ Be7 Bb3 Nf6 O-O O-O Bg5 Ne4 Nbd2 Nxg5 Nxg5 Bxg5","new":1},
   {"s":"w","r":"win","d":"2026-12-29","u":"https://www.chess.com/game/live/191179022138","m":"e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bxd4 Nxd4 Nxd4 Qxd4 O-O O-O Re8 e5 Nh5 Qd5 Re7 Re1 Nf4","new":1},
-  {"s":"w","r":"win","d":"2026-12-29","u":"https://www.chess.com/game/live/191180365766","m":"e4 c6 Nf3 d5 e5 Bg4 Be2 Nd7 d4 c5 Nc3 cxd4 Nxd5 Nxe5 Nxe5 Bxe2 Qxe2 Qxd5 Nf3 e5 O-O Bd6 Rd1 Nf6","new":1}
+  {"s":"w","r":"win","d":"2026-12-29","u":"https://www.chess.com/game/live/191180365766","m":"e4 c6 Nf3 d5 e5 Bg4 Be2 Nd7 d4 c5 Nc3 cxd4 Nxd5 Nxe5 Nxe5 Bxe2 Qxe2 Qxd5 Nf3 e5 O-O Bd6 Rd1 Nf6","new":1},
+  {"s":"b","r":"loss","d":"2026-12-29","u":"https://www.chess.com/game/live/191182118686","m":"e4 c6 Nf3 d5 exd5 cxd5 d4 Nc6 Nc3 Nf6 Bb5 Bd7 g4 e6 g5 Ne4 O-O Nxc3 bxc3 Be7 Bxc6 Bxc6 Qd3 O-O","new":1},
+  {"s":"b","r":"win","d":"2026-12-29","u":"https://www.chess.com/game/live/191183241482","m":"d3 d5 d4 Nf6 e3 g6 c3 Bg7 b3 O-O a3 Nc6 f3 Bf5 g3 Qd7 h3 e5 Ra2 exd4 Rhh2 dxe3 Rhe2 Rae8","new":1},
+  {"s":"w","r":"win","d":"2026-12-29","u":"https://www.chess.com/game/live/191183611940","m":"e4 d6 Nf3 g6 Bc4 Bg7 c3 e5 d4 Ne7 dxe5 dxe5 O-O O-O Bg5 Be6 Qxd8 Rxd8 Bxe6 fxe6 Bxe7 Re8 Bg5 Nc6","new":1},
+  {"s":"w","r":"loss","d":"2026-12-29","u":"https://www.chess.com/game/live/191184063510","m":"e4 e5 Nf3 f6 Bc4 g6 c3 Ne7 d4 d5 exd5 c6 dxc6 Nexc6 O-O exd4 Re1+ Ne5 Nxd4 Qb6 b4 Be7 Bf4 Ng4","time":1,"new":1},
+  {"s":"w","r":"win","d":"2026-12-29","u":"https://www.chess.com/game/live/191186372138","m":"e4 h5 Nf3 h4 h3 Rh5 Bc4 e6 O-O d5 exd5 exd5 Bb3 Bf5 Nd4 Nh6 Qxh5 g6 Qe2+ Be7 Nxf5 Nxf5 Re1 Nc6","new":1},
+  {"s":"w","r":"win","d":"2026-12-29","u":"https://www.chess.com/game/live/191186819360","m":"e4 e5 Nf3 Nc6 Bc4 h6 c3 Bc5 d4 Bb6 O-O exd4 cxd4 d6 Be3 Bg4 d5 Ne5 Bxb6 Nxc4 Bd4 Nf6 Nbd2 Ne5","new":1},
+  {"s":"b","r":"loss","d":"2026-12-29","u":"https://www.chess.com/game/live/191188889664","m":"e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 Nf3 c5 Bg5 Be7 Qd2 cxd4 Bxe7 Qxe7 Nxd4 Nc6 c3 Nxe5 O-O Nf6","new":1}
 ]};
