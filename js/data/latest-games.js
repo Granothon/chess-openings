@@ -1,6 +1,6 @@
 /*
  * Turning points of the user's latest games, for the "My latest games" card: first the
- * batch of 28-29 December 2026 (13 games on the user name re***, all 10-minute games), then the
+ * batch of 28-29 December 2026 (15 games on the user name re***, all 10-minute games), then the
  * evening batch of 28 December 2026 (4 games on ku***). Keep the two newest batches and drop
  * older ones.
  *
@@ -17,7 +17,7 @@
  * The moves were checked with Stockfish 19 on lichess.org/analysis (depth 13-30).
  */
 window.MY_LATEST = {
-  tip: "You played these 13 games with 10 minutes each and lost none on time: 7 won, 2 drawn, 4 lost. The opening went well again: 22 of your 27 moves were book moves, and the other 5 were sound. In 5 of the 6 games you did not win, you were clearly ahead at some point. Both draws were won games: in one you had a queen against a lone king and missed mate in one, in the other you pushed a pawn into stalemate, and both times you moved in 1 to 3 seconds with more than 2 minutes left. When you are winning, slow down, and before every move ask what the opponent can do after it. Then practise one thing until it is automatic: checkmate with king and queen against a lone king.",
+  tip: "You played these 15 games with 10 minutes each and lost none on time: 9 won, 2 drawn, 4 lost. The opening went well again: 27 of your 32 moves were book moves, and the other 5 were sound. In 5 of the 6 games you did not win, you were clearly ahead at some point. Both draws were won games: in one you had a queen against a lone king and missed mate in one, in the other you pushed a pawn into stalemate, and both times you moved in 1 to 3 seconds with more than 2 minutes left. When you are winning, slow down, and before every move ask what the opponent can do after it. Then practise one thing until it is automatic: checkmate with king and queen against a lone king.",
   positions: [
     // 28-29 December 2026 (re***)
     {
@@ -134,6 +134,29 @@ window.MY_LATEST = {
       cost: 470,
       why: "Two as well: the pawn on b2 and the knight on b1. So leave the pawn and bring out your bishop. You are a pawn ahead with a good position.",
       bad: "11... Nxc3 gave a knight for a pawn. With two attackers against two defenders, the side that takes first loses. You won this game anyway, because White later lost the queen to a knight check."
+    },
+    {
+      game: "191179022138",
+      opponent: 563,
+      title: "The knight attacks your queen. Must the queen move?",
+      moves: "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bxd4 Nxd4 Nxd4 Qxd4 O-O O-O Re8 e5 Nh5 Qd5 Re7 Re1 Nf4",
+      played: "Qf3",
+      best: "Bxf4",
+      cost: 310,
+      why: "No: the knight on f4 has no protection, and your bishop on c1 takes it. After 13. Bxf4 you are two pieces ahead.",
+      bad: "13. Qf3 moved the queen away in 10 seconds and let the knight go back. When a piece attacks you, first look if you can simply take it."
+    },
+    {
+      game: "191179022138",
+      opponent: 563,
+      title: "You are a piece ahead. Where is your bishop safe?",
+      moves: "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bxd4 Nxd4 Nxd4 Qxd4 O-O O-O Re8 e5 Nh5 Qd5 Re7 Re1 Nf4 Qf3 Ne6",
+      played: "Bg5",
+      best: "Nc3",
+      also: ["Be3", "Rd1", "Qg3"],
+      cost: 690,
+      why: "Bring out the last knight with 14. Nc3: you are a bishop ahead, and every piece that comes into play makes that count more. On e3 the bishop would be safe as well.",
+      bad: "14. Bg5 put the bishop on a square the knight on e6 attacks, with nothing protecting it: 14... Nxg5. The extra piece was gone, and the game was level. You still won it in the endgame."
     },
     {
       game: "191178057004",

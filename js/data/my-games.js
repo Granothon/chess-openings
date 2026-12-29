@@ -432,5 +432,7 @@ window.MY_GAMES = {"user": "ku***+re***", "min": 500, "max": 700, "updated": "20
   {"s":"b","r":"loss","d":"2026-12-29","u":"https://www.chess.com/game/live/191174682840","m":"d4 Nf6 c4 g6 Nc3 Bg7 e3 O-O c5 Nc6 b3 Re8 Bb2 b6 Bb5 bxc5 dxc5 Bb7 Nf3 Rb8 O-O d6 cxd6 cxd6","new":1},
   {"s":"w","r":"win","d":"2026-12-29","u":"https://www.chess.com/game/live/191175589112","m":"e4 d6 Nf3 e5 Bc4 Bg4 c3 Bxf3 Qxf3 Nh6 d4 Nc6 Bxh6 f6 Be3 exd4 cxd4 Nb4 Qd1 c5 a3 Nc6 O-O cxd4","new":1},
   {"s":"b","r":"loss","d":"2026-12-29","u":"https://www.chess.com/game/live/191177018818","m":"e4 c6 Bc4 d5 exd5 cxd5 Bb5+ Bd7 Bxd7+ Nxd7 Qf3 Ngf6 d4 e6 Bg5 Be7 Bxf6 Bxf6 c4 Bxd4 cxd5 Qa5+ Nd2 Qxd5","new":1},
-  {"s":"w","r":"win","d":"2026-12-29","u":"https://www.chess.com/game/live/191178057004","m":"e4 c5 Nf3 b6 Bc4 e6 c3 Nc6 d4 d5 exd5 exd5 Qe2+ Be7 Bb3 Nf6 O-O O-O Bg5 Ne4 Nbd2 Nxg5 Nxg5 Bxg5","new":1}
+  {"s":"w","r":"win","d":"2026-12-29","u":"https://www.chess.com/game/live/191178057004","m":"e4 c5 Nf3 b6 Bc4 e6 c3 Nc6 d4 d5 exd5 exd5 Qe2+ Be7 Bb3 Nf6 O-O O-O Bg5 Ne4 Nbd2 Nxg5 Nxg5 Bxg5","new":1},
+  {"s":"w","r":"win","d":"2026-12-29","u":"https://www.chess.com/game/live/191179022138","m":"e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bxd4 Nxd4 Nxd4 Qxd4 O-O O-O Re8 e5 Nh5 Qd5 Re7 Re1 Nf4","new":1},
+  {"s":"w","r":"win","d":"2026-12-29","u":"https://www.chess.com/game/live/191180365766","m":"e4 c6 Nf3 d5 e5 Bg4 Be2 Nd7 d4 c5 Nc3 cxd4 Nxd5 Nxe5 Nxe5 Bxe2 Qxe2 Qxd5 Nf3 e5 O-O Bd6 Rd1 Nf6","new":1}
 ]};
