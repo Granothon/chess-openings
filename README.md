@@ -42,10 +42,12 @@ book with a weaker move. A round has up to 10 positions, the most expensive habi
 To fetch your newest games (needs Python 3 and an internet connection):
 
 ```
-python tools/update_games.py Kultainen 500 700
+python tools/update_games.py your-user-name 500 700
 ```
 
-The arguments are the chess.com user name and the lowest and highest opponent rating. The rating
+The arguments are your chess.com user name (several names of the same player are joined with
+commas) and the lowest and highest opponent rating. The script remembers the names in
+`my-games/users.txt`, so after the first time `python tools/update_games.py` is enough. The rating
 limits apply to the older games only: from 26 December 2026 on every game is kept (`ALL_FROM` in
 the script). The script does not evaluate moves. New mistakes that are missing from
 `js/data/my-evals.js` are still asked, but without a cost, even if the move was in fact sound.
@@ -93,8 +95,9 @@ The trainer is a static site, so it can be published as it is, for example with 
 push the folder to a repository and choose *Settings > Pages > Deploy from a branch > main*.
 Progress is stored separately on each device.
 
-`js/data/my-games.js` is part of the site: anyone who opens it can see the chess.com user name,
-and the opening moves, results and links of the games. `js/data/latest-games.js` shows some games
+`js/data/my-games.js` is part of the site: anyone who opens it can see the opening moves, results
+and links of the games, and the first two letters of the chess.com user name. A link opens the game
+on chess.com, where both players are named. `js/data/latest-games.js` shows some games
 further, up to the position that is asked, and the ratings of the opponents. The full PGN in `my-games/` is not
 published (see `.gitignore`).
 
